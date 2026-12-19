@@ -1,0 +1,64 @@
+<!doctype html>
+<!-- نمای مالک. care.py داده را از کارت‌ها و کلیدهای خارجی درج می‌کند. خروجی مستقل برای مرورگر است. -->
+<html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>راهنمای مالک | اقامتگاه</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f5;color:#182f33;font:15px/1.95 Tahoma,sans-serif}
+main{width:min(1130px,94%);margin:28px auto}header{background:#123d40;color:white;padding:23px 28px;border-radius:20px}
+h1,h2,h3,p{margin:5px 0 12px}h1{font-size:26px}header b{color:#8de1c7}header p{color:#e1ecea}
+.layout{display:grid;grid-template-columns:255px 1fr;gap:20px;margin-top:18px}
+article,aside{min-width:0;background:white;border-radius:16px;padding:20px}button,input,select{font:inherit;border:1px solid #d5e0dc;border-radius:10px;padding:8px;width:100%;background:white;color:inherit;text-align:right}
+button{cursor:pointer;margin:4px 0}button:hover,button[aria-pressed=true]{background:#dcf4ec;border-color:#207969}a{color:#11655b}aside a{display:block;margin:10px 0}
+input{margin-bottom:10px}select{font-family:monospace;text-align:left;max-width:320px}small{color:#48635e}h2{font-size:20px}h3{margin-top:22px;font-size:16px}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:10px;text-align:right;vertical-align:top;border-bottom:1px solid #e6edeb;overflow-wrap:anywhere}th{background:#eff7f4}
+code{direction:ltr;display:inline-block;overflow-wrap:anywhere}section{background:#f2f8f6;padding:14px;border-radius:12px;margin:12px 0}
+@media(max-width:780px){.layout{display:block}aside{margin-bottom:15px}article,aside{padding:12px}td,th{padding:6px}table{table-layout:fixed}header{padding:15px}}
+</style>
+<main><header><b>اقامتگاه / راهنمای مالک</b><h1>هر تغییر کجا اثر می‌گذارد؟</h1>
+<p>۸ فرایند از اسناد طراحی و ۵۲ جدول از مدل ۰٫۲. این نسخه وضعیت سامانه در حال اجرا را گزارش نمی‌کند.</p></header>
+<div class="layout"><aside>
+<label for="q">جست‌وجوی نقش، صفحه یا جدول</label><input id="q" placeholder="مثلاً نظافت یا quote">
+<nav></nav><hr><a href="standard.md">استاندارد توسعه</a><a href="records/DEC/INDEX.md">فهرست تصمیم‌های فنی</a><a href="records/RUN/INDEX.md">شواهد آزمون‌ها</a><a href="../اسناد انسانی تولید شده من/دفتر تصمیم‌های سامانه اقامتگاه.docx">دفتر مصوبات</a><a href="records/BUG-001.md">نمونه باگ و شواهد رفع</a><a href="records/CHG-001.md">گزارش تغییرات اولیه</a><a href="../../README.md">روش کنترل کیفیت</a>
+</aside><article aria-live="polite"></article></div></main>
+<script>
+const data=__PAYLOAD__, $=s=>document.querySelector(s)
+const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const list=a=>a.map(x=>'<code>'+esc(x)+'</code>').join(' ، ')||'موردی پیدا نشد'
+function render(key){
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',String(b.value===key)))
+ const lines=data.pages[key].split('\n')
+ let html='',open=false
+ for(const line of lines){
+  if(line.startsWith('|')){
+   if(line.startsWith('|---'))continue
+   const tag=open?'td':'th'
+   if(!open)html+='<table>'
+   html+='<tr>'+line.slice(1,-1).split('|').map(v=>'<'+tag+'>'+esc(v)+'</'+tag+'>').join('')+'</tr>'
+   open=true
+  }else{
+   if(open){html+='</table>';open=false}
+   if(line.startsWith('## اثر'))break
+   const tag=line.startsWith('##')?'h3':line.startsWith('#')?'h2':'p'
+   if(line)html+='<'+tag+'>'+esc(line.replace(/^#+ /,''))+'</'+tag+'>'
+  }
+ }
+ $('article').innerHTML=html+'<section><label for="table">برای بررسی اثر تغییر یک جدول انتخاب کنید</label><br><select dir="ltr" id="table"></select><div id="impact"></div></section><p>صفحه و سرویس اجرایی در این مخزن شناسایی نشده است.</p><p>آزمون SQL — '+esc(data.tests[key]||'آزمون اختصاصی ثبت نشده')+'</p><small>ارتباط‌ها از کلیدهای خارجی مستقیم استخراج شده‌اند. منطق برنامه، قراردادهای بیرونی و مجوزها نیاز به بررسی جداگانه دارند.</small>'
+ const sel=$('#table')
+ for(const t of data.tables[key])sel.add(new Option(t,t))
+ sel.onchange=()=>{
+ const t=sel.value
+ $('#impact').innerHTML='<p>جدول‌هایی که به این جدول وابسته‌اند‌ ‌'+list(data.edges.filter(x=>x[1]===t).map(x=>x[0]))+'</p><p>خودش به این جدول‌ها نیاز دارد‌ ‌'+list(data.edges.filter(x=>x[0]===t).map(x=>x[1]))+'</p>'
+ }
+ if(data.tables[key].includes($('#q').value.trim()))sel.value=$('#q').value.trim()
+ sel.onchange()
+}
+function search(){
+ const nav=$('nav');nav.replaceChildren()
+ const keys=Object.keys(data.pages).filter(k=>data.pages[k].split('## اثر')[0].toLowerCase().includes($('#q').value.trim().toLowerCase()))
+ for(const k of keys){
+ const b=document.createElement('button');b.value=k;b.textContent=data.pages[k].split('\n')[0].slice(2);b.onclick=()=>render(k);nav.append(b)
+ }
+ if(keys.length)render(keys[0]);else $('article').textContent='نتیجه‌ای پیدا نشد. یک عبارت کوتاه‌تر را امتحان کنید.'
+}
+$('#q').oninput=search;search();render('04')
+</script></html>

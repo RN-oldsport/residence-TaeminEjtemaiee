@@ -1,0 +1,62 @@
+# کنترل درخواست ادغام و اجرای دستی. گزارش کوتاه فقط از آزمون‌های ساختگی تهیه می‌شود.
+name: Residence verification
+on: [pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check PR rationale and protected paths
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          set -eo pipefail
+          mkdir -p .verification
+          python tools/standard.py | tee .verification/commits.txt
+      - name: Prepare isolated tooling
+        run: |
+          python -m pip install --only-binary=:all: -r tools/requirements.txt
+          python -m pip check
+          echo "$(pg_config --bindir)" >> "$GITHUB_PATH"
+      - name: Verify registry, graph, tests and database
+        shell: bash
+        run: |
+          set -eo pipefail
+          mkdir -p .verification
+          exec > >(tee .verification/run.txt) 2>&1
+          git rev-parse HEAD
+          python -m compileall -q tools
+          python -m unittest discover -s tools -v
+          python tools/care.py check
+          python tools/care.py graph-check
+          python tools/care.py db
+          python tools/care.py mutation
+      - name: Verify the owner dashboard in Chromium
+        shell: bash
+        run: |
+          set -eo pipefail
+          npm install --prefix "$RUNNER_TEMP/browser" --ignore-scripts --no-audit --no-fund playwright@1.62.1
+          export NODE_PATH="$RUNNER_TEMP/browser/node_modules"
+          export BROWSER_PATH="$(command -v google-chrome)"
+          node tools/dashboard.test.cjs 2>&1 | tee .verification/browser.txt
+      - name: Save verification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: residence-${{ github.sha }}-${{ github.run_attempt }}
+          path: .verification/*.txt
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 14

@@ -166,3 +166,8 @@ dist-docker-build/
 **/*-dist-*.zip
 *.zip
 k6test-1000/k6/data/personas.json
+
+.venv/
+__pycache__/
+.verification/
+Thumbs.db

@@ -1,0 +1,691 @@
+{
+  "features": [
+    {
+      "action": "ثبت، ارسال، اصلاح همان درخواست",
+      "decisions": [],
+      "id": "RES-01-01",
+      "module": null,
+      "policy": null,
+      "process": "01",
+      "route": null,
+      "screen_role": "فرم تنظیمات سازمان / مدیر سازمانی",
+      "status": "designed",
+      "steps": "01-S02/01-S06–01-S10/01-S16/01-S17",
+      "tests": []
+    },
+    {
+      "action": "تأیید، رد یا برگشت",
+      "decisions": [],
+      "id": "RES-01-02",
+      "module": null,
+      "policy": null,
+      "process": "01",
+      "route": null,
+      "screen_role": "صف بررسی تنظیمات / مدیر سامانه",
+      "status": "designed",
+      "steps": "01-S13/01-S14",
+      "tests": []
+    },
+    {
+      "action": "مشاهده نسخه و پیگیری",
+      "decisions": [],
+      "id": "RES-01-03",
+      "module": null,
+      "policy": null,
+      "process": "01",
+      "route": null,
+      "screen_role": "نمای نتیجه درخواست / مدیر سازمانی یا نقش مجاز",
+      "status": "designed",
+      "steps": "01-S05/01-S15/01-S20",
+      "tests": []
+    },
+    {
+      "action": "ارسال نسخه و مشاهده نتیجه",
+      "decisions": [],
+      "id": "RES-02-01",
+      "module": null,
+      "policy": null,
+      "process": "02",
+      "route": null,
+      "screen_role": "ویرایش عرضه / کارشناس میزبان",
+      "status": "designed",
+      "steps": "02-S03–02-S06/02-S12",
+      "tests": []
+    },
+    {
+      "action": "ثبت رأی در کار فعال",
+      "decisions": [],
+      "id": "RES-02-02",
+      "module": null,
+      "policy": null,
+      "process": "02",
+      "route": null,
+      "screen_role": "صف تأیید انتشار / تأییدکننده انتشار",
+      "status": "designed",
+      "steps": "02-S07/02-S08/02-S19",
+      "tests": []
+    },
+    {
+      "action": "درخواست تغییر یا توقف",
+      "decisions": [],
+      "id": "RES-02-03",
+      "module": null,
+      "policy": null,
+      "process": "02",
+      "route": null,
+      "screen_role": "تقویم و توقف عرضه / کارشناس میزبان",
+      "status": "designed",
+      "steps": "02-S14–02-S18",
+      "tests": []
+    },
+    {
+      "action": "تأیید آمادگی، ورود، گزارش مشکل، خروج",
+      "decisions": [],
+      "id": "RES-03-01",
+      "module": null,
+      "policy": null,
+      "process": "03",
+      "route": null,
+      "screen_role": "صف پذیرش / مسئول پذیرش",
+      "status": "designed",
+      "steps": "03-S03–03-S07/03-S17/03-S22–03-S24",
+      "tests": []
+    },
+    {
+      "action": "ثبت نتیجه نظافت",
+      "decisions": [],
+      "id": "RES-03-02",
+      "module": null,
+      "policy": null,
+      "process": "03",
+      "route": null,
+      "screen_role": "کار نظافت / مسئول نظافت",
+      "status": "designed",
+      "steps": "03-S08–03-S10/03-S21",
+      "tests": []
+    },
+    {
+      "action": "تعیین تکلیف مانع، ارجاع و ثبت آمادگی",
+      "decisions": [],
+      "id": "RES-03-03",
+      "module": null,
+      "policy": null,
+      "process": "03",
+      "route": null,
+      "screen_role": "کنترل آمادگی و استثناها / سرپرست عملیات",
+      "status": "designed",
+      "steps": "03-S11–03-S20/03-S25",
+      "tests": []
+    },
+    {
+      "action": "جست‌وجو، انتخاب، قبول شرایط",
+      "decisions": [],
+      "id": "RES-04-01",
+      "module": null,
+      "policy": null,
+      "process": "04",
+      "route": null,
+      "screen_role": "جست‌وجو و پذیرش شرایط / متقاضی یا نماینده مجاز",
+      "status": "designed",
+      "steps": "04-S01–04-S08",
+      "tests": []
+    },
+    {
+      "action": "قبول تغییر یا لغو و پیگیری",
+      "decisions": [],
+      "id": "RES-04-02",
+      "module": null,
+      "policy": null,
+      "process": "04",
+      "route": null,
+      "screen_role": "اقدام روی رزرو موجود / متقاضی یا نماینده مجاز",
+      "status": "designed",
+      "steps": "04-S21–04-S27",
+      "tests": []
+    },
+    {
+      "action": "تأیید یا رد",
+      "decisions": [],
+      "id": "RES-04-03",
+      "module": null,
+      "policy": null,
+      "process": "04",
+      "route": null,
+      "screen_role": "صف تأیید رزرو / تأییدکننده مجاز",
+      "status": "designed",
+      "steps": "04-S09–04-S11",
+      "tests": []
+    },
+    {
+      "action": "مشاهده نتیجه قبلی یا پیگیری",
+      "decisions": [],
+      "id": "RES-04-04",
+      "module": null,
+      "policy": null,
+      "process": "04",
+      "route": null,
+      "screen_role": "نتیجه و پیگیری / متقاضی یا نماینده مجاز",
+      "status": "designed",
+      "steps": "04-S14–04-S20/04-S29",
+      "tests": []
+    },
+    {
+      "action": "ثبت گزارش و افزودن مدرک",
+      "decisions": [],
+      "id": "RES-06-01",
+      "module": null,
+      "policy": null,
+      "process": "06",
+      "route": null,
+      "screen_role": "ثبت و پیگیری گزارش / گزارش‌دهنده مجاز",
+      "status": "designed",
+      "steps": "06-S01–06-S04/06-S19",
+      "tests": []
+    },
+    {
+      "action": "تخصیص، ثبت بررسی، تکمیل اطلاعات، تطبیق، بستن",
+      "decisions": [],
+      "id": "RES-06-02",
+      "module": null,
+      "policy": null,
+      "process": "06",
+      "route": null,
+      "screen_role": "صف پشتیبان و بررسی / پشتیبان یا مسئول رسیدگی",
+      "status": "designed",
+      "steps": "06-S05–06-S15/06-S18",
+      "tests": []
+    },
+    {
+      "action": "تعیین مسئول و موعد تازه",
+      "decisions": [],
+      "id": "RES-06-03",
+      "module": null,
+      "policy": null,
+      "process": "06",
+      "route": null,
+      "screen_role": "صف ارجاع / سرپرست پشتیبانی",
+      "status": "designed",
+      "steps": "06-S08/06-S16/06-S17",
+      "tests": []
+    },
+    {
+      "action": "انتخاب روش و ورود به مسیر مستقیم/اقساط",
+      "decisions": [],
+      "id": "RES-07-01",
+      "module": null,
+      "policy": null,
+      "process": "07",
+      "route": null,
+      "screen_role": "روش پرداخت / متقاضی یا نماینده مجاز",
+      "status": "designed",
+      "steps": "07-S04–07-S06/07-S09",
+      "tests": []
+    },
+    {
+      "action": "مشاهده نتیجه و پیگیری",
+      "decisions": [],
+      "id": "RES-07-02",
+      "module": null,
+      "policy": null,
+      "process": "07",
+      "route": null,
+      "screen_role": "بازگشت از پرداخت و پیگیری نتیجه / متقاضی یا نماینده مجاز",
+      "status": "designed",
+      "steps": "07-S06/07-S11–07-S17/07-S21",
+      "tests": []
+    },
+    {
+      "action": "استعلام همان عملیات و ثبت مستند",
+      "decisions": [],
+      "id": "RES-07-03",
+      "module": null,
+      "policy": null,
+      "process": "07",
+      "route": null,
+      "screen_role": "صف تطبیق مالی / مسئول مالی مجاز",
+      "status": "designed",
+      "steps": "07-S17–07-S20",
+      "tests": []
+    },
+    {
+      "action": "ثبت و مشاهده وضعیت",
+      "decisions": [],
+      "id": "RES-08-01",
+      "module": null,
+      "policy": null,
+      "process": "08",
+      "route": null,
+      "screen_role": "ثبت رخداد / سرپرست اقامتگاه",
+      "status": "designed",
+      "steps": "08-S02–08-S05",
+      "tests": []
+    },
+    {
+      "action": "کنترل توقف، بازبینی، تعیین پیگیری",
+      "decisions": [],
+      "id": "RES-08-02",
+      "module": null,
+      "policy": null,
+      "process": "08",
+      "route": null,
+      "screen_role": "تابلوی موارد متأثر / مسئول هماهنگی اسکان",
+      "status": "designed",
+      "steps": "08-S05–08-S12",
+      "tests": []
+    },
+    {
+      "action": "ثبت آمادگی و مشاهده خلاصه",
+      "decisions": [],
+      "id": "RES-08-03",
+      "module": null,
+      "policy": null,
+      "process": "08",
+      "route": null,
+      "screen_role": "فرم آمادگی / سرپرست اقامتگاه",
+      "status": "designed",
+      "steps": "08-S13–08-S15",
+      "tests": []
+    },
+    {
+      "action": "بررسی و پیشنهاد، پیگیری مورد",
+      "decisions": [],
+      "id": "RES-08A-01",
+      "module": null,
+      "policy": null,
+      "process": "08A",
+      "route": null,
+      "screen_role": "بررسی جایگزین / مسئول هماهنگی اسکان",
+      "status": "designed",
+      "steps": "08A-S21/08A-S03–08A-S05/08A-S22",
+      "tests": []
+    },
+    {
+      "action": "پذیرش یا رد",
+      "decisions": [],
+      "id": "RES-08A-02",
+      "module": null,
+      "policy": null,
+      "process": "08A",
+      "route": null,
+      "screen_role": "پاسخ پیشنهاد / مهمان یا نماینده مجاز",
+      "status": "designed",
+      "steps": "08A-S05/08A-S06/08A-S17/08A-S24",
+      "tests": []
+    },
+    {
+      "action": "پیشنهاد بعدی، لغو مجاز، ارجاع، مشاهده برنامه تحویل",
+      "decisions": [],
+      "id": "RES-08A-03",
+      "module": null,
+      "policy": null,
+      "process": "08A",
+      "route": null,
+      "screen_role": "صف تصمیم سازمان و هماهنگی / صاحب اختیار و هماهنگ‌کننده مطابق اقدام",
+      "status": "designed",
+      "steps": "08A-S13/08A-S19/08A-S20/08A-S22",
+      "tests": []
+    }
+  ],
+  "processes": [
+    {
+      "id": "01",
+      "mapping": [
+        [
+          "درخواست تنظیمات",
+          "config scope",
+          "01-S01/01-S02/01-S17"
+        ],
+        [
+          "گروه و احراز",
+          "audience eligibility allowed",
+          "01-S06/01-S10"
+        ],
+        [
+          "تخصیص نقش",
+          "role_grant history",
+          "01-S07/01-S18"
+        ],
+        [
+          "سیاست و تأیید",
+          "policy quota approval_rule",
+          "01-S08–01-S13"
+        ],
+        [
+          "تصمیم و نسخه مؤثر",
+          "vote policy history",
+          "01-S13/01-S18/01-S20"
+        ],
+        [
+          "شرایط مزایا",
+          "benefit_rule quota",
+          "مصوبه ۰۱"
+        ]
+      ],
+      "roles": [
+        "مدیر سازمانی مجاز",
+        "سامانه",
+        "مدیر سامانه"
+      ],
+      "tables": [
+        "allowed",
+        "approval_rule",
+        "audience",
+        "benefit_rule",
+        "config",
+        "eligibility",
+        "history",
+        "policy",
+        "quota",
+        "role_grant",
+        "scope",
+        "vote"
+      ],
+      "test_note": null,
+      "title": "سازمان، دسترسی و سیاست‌ها"
+    },
+    {
+      "id": "02",
+      "mapping": [
+        [
+          "عرضه نسخه‌دار",
+          "property unit listing listing_unit offer rate night_calendar allowed",
+          "02-S03/02-S04/02-S09"
+        ],
+        [
+          "رأی و خطای انتشار",
+          "vote offer",
+          "02-S07/02-S12/02-S19"
+        ],
+        [
+          "تغییر عرضه و تعارض",
+          "change_log conflict",
+          "02-S14–02-S18"
+        ]
+      ],
+      "roles": [
+        "کارشناس سازمان میزبان",
+        "سامانه",
+        "تأییدکننده انتشار"
+      ],
+      "tables": [
+        "allowed",
+        "change_log",
+        "conflict",
+        "listing",
+        "listing_unit",
+        "night_calendar",
+        "offer",
+        "property",
+        "rate",
+        "unit",
+        "vote"
+      ],
+      "test_note": "نرخ و ظرفیت فقط در سناریوی رزرو",
+      "title": "آماده‌سازی و عرضه"
+    },
+    {
+      "id": "03",
+      "mapping": [
+        [
+          "اقامت",
+          "stay transfer booking",
+          "03-S01–03-S07/03-S22–03-S25"
+        ],
+        [
+          "کار نظافت و مانع",
+          "cleaning block",
+          "03-S08–03-S13/03-S19–03-S21"
+        ],
+        [
+          "مشکل و رفع مانع",
+          "ticket action transfer",
+          "03-S15/03-S17–03-S19"
+        ]
+      ],
+      "roles": [
+        "سامانه خوشی",
+        "مسئول پذیرش",
+        "مسئول نظافت",
+        "سرپرست عملیات اقامتگاه"
+      ],
+      "tables": [
+        "action",
+        "block",
+        "booking",
+        "cleaning",
+        "stay",
+        "ticket",
+        "transfer"
+      ],
+      "test_note": null,
+      "title": "تحویل، اقامت، خروج و نظافت"
+    },
+    {
+      "id": "04",
+      "mapping": [
+        [
+          "درخواست رزرو یا اقدام",
+          "operation request_version eligibility offer",
+          "04-S01–04-S03/04-S07/04-S21–04-S26"
+        ],
+        [
+          "قیمت و پذیرش",
+          "quote quote_night",
+          "04-S03/04-S06/04-S23/04-S25"
+        ],
+        [
+          "نگهداری و تقویم",
+          "hold allocation night_calendar quota_use",
+          "04-S07/04-S08/04-S14/04-S17/04-S26"
+        ],
+        [
+          "رأی و اثر مالی",
+          "vote obligation effect",
+          "04-S09–04-S13"
+        ],
+        [
+          "رزرو و نتیجه",
+          "booking revision notice ticket",
+          "04-S14–04-S20/04-S27"
+        ],
+        [
+          "تفکیک مبلغ مهمان و سازمان",
+          "benefit_split quote quota_use",
+          "مصوبه ۰۱"
+        ]
+      ],
+      "roles": [
+        "متقاضی یا نماینده مجاز",
+        "سامانه",
+        "تأییدکننده مجاز رزرو"
+      ],
+      "tables": [
+        "allocation",
+        "benefit_split",
+        "booking",
+        "effect",
+        "eligibility",
+        "hold",
+        "night_calendar",
+        "notice",
+        "obligation",
+        "offer",
+        "operation",
+        "quota_use",
+        "quote",
+        "quote_night",
+        "request_version",
+        "revision",
+        "ticket",
+        "vote"
+      ],
+      "test_note": "درخواست تکراری، تخصیص شب، سقف مهمان، ریزقیمت و سهم سازمان",
+      "title": "جست‌وجو، رزرو و تغییر درخواست"
+    },
+    {
+      "id": "06",
+      "mapping": [
+        [
+          "پرونده و گزارش‌ها",
+          "ticket report",
+          "06-S01/06-S02/06-S03/06-S19"
+        ],
+        [
+          "طبقه‌بندی و رسیدگی",
+          "ticket report action",
+          "06-S05–06-S11"
+        ],
+        [
+          "اقدام و ارجاع",
+          "action history",
+          "06-S08/06-S14–06-S18"
+        ],
+        [
+          "نتیجه و ارسال",
+          "ticket notice",
+          "06-S11–06-S13"
+        ]
+      ],
+      "roles": [
+        "کاربر",
+        "سامانه",
+        "پشتیبان مجاز",
+        "مسئول رسیدگی",
+        "سرپرست پشتیبانی"
+      ],
+      "tables": [
+        "action",
+        "history",
+        "notice",
+        "report",
+        "ticket"
+      ],
+      "test_note": "پرونده باز تکراری",
+      "title": "پشتیبانی و رسیدگی"
+    },
+    {
+      "id": "07",
+      "mapping": [
+        [
+          "درخواست و تعهد مالی",
+          "obligation operation",
+          "07-S01–07-S03/07-S09/07-S14"
+        ],
+        [
+          "پاسخ مرجع و تطبیق",
+          "receipt reconciliation effect",
+          "07-S07–07-S14"
+        ],
+        [
+          "پیگیری مالی",
+          "followup ticket",
+          "07-S17–07-S20"
+        ]
+      ],
+      "roles": [
+        "سامانه",
+        "متقاضی یا نماینده مجاز",
+        "مسئول پیگیری مالی مجاز"
+      ],
+      "tables": [
+        "effect",
+        "followup",
+        "obligation",
+        "operation",
+        "receipt",
+        "reconciliation",
+        "ticket"
+      ],
+      "test_note": null,
+      "title": "پرداخت و تطبیق مالی"
+    },
+    {
+      "id": "08",
+      "mapping": [
+        [
+          "رخداد نسخه‌دار",
+          "incident incident_version impact",
+          "08-S02/08-S03/08-S10"
+        ],
+        [
+          "مانع فروش",
+          "block impact",
+          "08-S03/08-S14"
+        ],
+        [
+          "مورد رسیدگی",
+          "affected hold_impact",
+          "08-S06/08-S09–08-S12"
+        ],
+        [
+          "تماس و پیگیری",
+          "contact notice",
+          "08-S08/08-S12"
+        ]
+      ],
+      "roles": [
+        "سرپرست اقامتگاه",
+        "سامانه",
+        "مسئول هماهنگی اسکان"
+      ],
+      "tables": [
+        "affected",
+        "block",
+        "contact",
+        "hold_impact",
+        "impact",
+        "incident",
+        "incident_version",
+        "notice"
+      ],
+      "test_note": null,
+      "title": "اختلال و توقف فروش"
+    },
+    {
+      "id": "08A",
+      "mapping": [
+        [
+          "مورد رسیدگی و رزرو",
+          "affected revision operation",
+          "08A-S01/08A-S02/08A-S15/08A-S16"
+        ],
+        [
+          "پیشنهاد و نگهداری",
+          "proposal hold request_version",
+          "08A-S03–08A-S06/08A-S17/08A-S18/08A-S21/08A-S24"
+        ],
+        [
+          "تصمیم و عملیات رزرو",
+          "resolution operation obligation",
+          "08A-S07–08A-S12/08A-S19/08A-S20"
+        ],
+        [
+          "نتیجه و پیگیری",
+          "resolution notice ticket action",
+          "08A-S13/08A-S14/08A-S22/08A-S23"
+        ]
+      ],
+      "roles": [
+        "سامانه",
+        "مهمان یا نماینده مجاز",
+        "صاحب اختیار سازمان",
+        "مسئول هماهنگی اسکان"
+      ],
+      "tables": [
+        "action",
+        "affected",
+        "hold",
+        "notice",
+        "obligation",
+        "operation",
+        "proposal",
+        "request_version",
+        "resolution",
+        "revision",
+        "ticket"
+      ],
+      "test_note": null,
+      "title": "رسیدگی به هر رزرو متأثر"
+    }
+  ]
+}
